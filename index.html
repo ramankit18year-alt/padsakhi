@@ -132,7 +132,19 @@ footer{
   <p id="message"></p>
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://hydksvqawvudqxatbisf.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_HWOXWY9ZpP76Yi9bFdLQZg_dCZ9wDhb";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 document.getElementById('ageGroup')
 .addEventListener('change', function(){
   document.getElementById('guardianBox').style.display =
@@ -140,21 +152,43 @@ document.getElementById('ageGroup')
 });
 
 document.getElementById('registrationForm')
-.addEventListener('submit', function(e){
+.addEventListener('submit', async function(e){
   e.preventDefault();
 
+  const name = document.getElementById('name').value.trim();
   const age = document.getElementById('ageGroup').value;
   const consent = document.getElementById('consent').checked;
+
+  if(!name || !age){
+    alert('कृपया सभी जानकारी भरें।');
+    return;
+  }
 
   if(age === 'under18' && !consent){
     alert('अभिभावक की सहमति आवश्यक है।');
     return;
   }
 
-  document.getElementById('message').innerText =
-    'Demo सफल! Database अभी कनेक्ट नहीं है।';
+  const { error } = await supabase
+    .from('registrations')
+    .insert([{
+      name: name,
+      age_group: age,
+      guardian_consent: age === 'under18' ? consent : false
+    }]);
+
+  if(error){
+    document.getElementById('message').innerText =
+      'आवेदन जमा नहीं हुआ: ' + error.message;
+  } else {
+    document.getElementById('message').innerText =
+      'आपका आवेदन सफलतापूर्वक जमा हो गया!';
+    this.reset();
+    document.getElementById('guardianBox').style.display = 'none';
+  }
 });
 </script>
+ 
 </section>
 
 <footer>
