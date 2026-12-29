@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PadSakhi - Period Care Support</title>
+<title>PadSakhi - हर लड़की का अधिकार</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -15,92 +15,109 @@ body{
 }
 header{
  background:white;
- padding:20px;
+ padding:18px;
  display:flex;
  justify-content:space-between;
  align-items:center;
- box-shadow:0 2px 10px #eadde3;
 }
-.logo{font-size:25px;font-weight:bold;color:#d94f86}
+.logo{font-size:25px;color:#d34d88;font-weight:bold}
 .hero{
  text-align:center;
  padding:65px 20px;
- background:linear-gradient(135deg,#ffe0ed,#fff4f8);
+ background:linear-gradient(135deg,#ffe0ed,#fff1f6);
 }
-.hero h1{font-size:34px;color:#c83f78}
+h1{color:#c23f79;font-size:30px}
 .hero p{line-height:1.7}
-.amount{
- font-size:42px;
- font-weight:bold;
- color:#d94f86;
- margin:25px;
-}
-.btn{
- display:inline-block;
- background:#d94f86;
+.price{font-size:38px;color:#d34d88;font-weight:bold}
+button{
+ border:0;
+ background:#d34d88;
  color:white;
- padding:14px 28px;
+ padding:15px 28px;
  border-radius:30px;
- text-decoration:none;
- font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
 }
-.section{
- padding:35px 20px;
- text-align:center;
-}
+section{padding:30px 20px;text-align:center}
 .card{
  background:white;
- padding:22px;
  margin:15px auto;
- max-width:400px;
- border-radius:15px;
- box-shadow:0 3px 15px #eadde3;
+ padding:25px;
+ max-width:450px;
+ border-radius:18px;
+ box-shadow:0 4px 18px #0000000d;
+ line-height:1.6;
+}
+.notice{
+ background:#fff0d9;
+ padding:18px;
+ border-radius:12px;
+ margin:20px auto;
+ max-width:450px;
 }
 footer{
  text-align:center;
- padding:25px;
  background:#ffe0ed;
+ padding:30px 15px;
+ line-height:1.7;
 }
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">🌸 PadSakhi</div>
- <span>हमारा उद्देश्य</span>
+<div class="logo">🌸 PadSakhi</div>
+<div>हमारा उद्देश्य</div>
 </header>
 
-<section class="hero">
- <h1>हर लड़की का अधिकार,<br>स्वच्छता और सम्मान</h1>
- <p>हमारा उद्देश्य जरूरतमंद महिलाओं को
- Period Care के लिए सहायता पहुँचाना है।</p>
- <div class="amount">₹20 / Month</div>
- <p>Free Registration • Monthly Support</p>
- <a class="btn" href="#about">और जानें</a>
-</section>
+<div class="hero">
+<h1>हर लड़की का अधिकार,<br>स्वच्छता और सम्मान</h1>
+<p>हमारा उद्देश्य जरूरतमंद महिलाओं और लड़कियों तक Period Care की सहायता पहुँचाना है।</p>
+<div class="price">₹20 / Month</div>
+<p>प्रस्तावित मासिक सहायता योजना</p>
+<button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+और जानें
+</button>
+</div>
 
-<section class="section" id="about">
- <h2>हमारे बारे में</h2>
- <div class="card">
-  <h3>🌸 हमारा उद्देश्य</h3>
-  <p>किसी भी महिला को पैसों की कमी के कारण
-  Sanitary Pads खरीदने में परेशानी न हो।</p>
- </div>
- <div class="card">
-  <h3>💗 हमारी सहायता</h3>
-  <p>पात्र आवेदकों को उपलब्ध Funding के अनुसार
-  हर महीने ₹20 की सहायता देने की योजना है।</p>
- </div>
- <div class="card">
-  <h3>🔒 आपकी सुरक्षा</h3>
-  <p>आपकी निजी जानकारी सुरक्षित रखना
-  हमारी प्राथमिकता है।</p>
- </div>
+<section id="about">
+<h2>हमारे बारे में</h2>
+
+<div class="card">
+<h3>🌸 हमारा उद्देश्य</h3>
+किसी भी लड़की को पैसों की कमी के कारण Sanitary Pads खरीदने में परेशानी न हो।
+</div>
+
+<div class="card">
+<h3>💗 हमारी सहायता</h3>
+पात्र आवेदकों को उपलब्ध Funding के अनुसार सहायता देने की योजना है।
+</div>
+
+<div class="card">
+<h3>🔒 आपकी सुरक्षा</h3>
+हमारी प्राथमिकता सभी आवेदकों की Privacy और सुरक्षा है।
+</div>
+
+<div class="notice">
+<strong>महत्वपूर्ण सूचना</strong>
+<p>यह अभी Demo Website है। आवेदन और Payment सेवा चालू नहीं है।</p>
+</div>
+
+<div class="card">
+<h3>📝 Demo Registration</h3>
+<p>Registration System अभी निर्माणाधीन है।</p>
+<button onclick="alert('PadSakhi Registration अभी शुरू नहीं हुआ है। यह केवल Demo है।')">
+Demo देखें
+</button>
+</div>
 </section>
 
 <footer>
- <h3>PadSakhi 🌸</h3>
- <p>A Small Help, A Big Difference.</p>
- <p>Demo Website – Payments and registrations are not active.</p>
+<h3>PadSakhi 🌸</h3>
+A Small Help, A Big Difference.
+<p>© 2026 PadSakhi</p>
+<p>Demo Website – Payments and registrations are not active.</p>
 </footer>
+
 </body>
 </html>
