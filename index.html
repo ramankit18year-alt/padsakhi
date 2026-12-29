@@ -104,12 +104,57 @@ footer{
 </div>
 
 <div class="card">
-<h3>📝 Demo Registration</h3>
-<p>Registration System अभी निर्माणाधीन है।</p>
-<button onclick="alert('PadSakhi Registration अभी शुरू नहीं हुआ है। यह केवल Demo है।')">
-Demo देखें
-</button>
+  <h3>📝 PadSakhi Registration</h3>
+  <p>सहायता के लिए आवेदन करें।</p>
+
+  <form id="registrationForm">
+
+    <label>आवेदक का नाम</label>
+    <input type="text" id="name"
+      placeholder="अपना नाम लिखें" required>
+
+    <label>उम्र का वर्ग</label>
+    <select id="ageGroup" required>
+      <option value="">चुनें</option>
+      <option value="under18">18 साल से कम</option>
+      <option value="18plus">18 साल या अधिक</option>
+    </select>
+
+    <div id="guardianBox" style="display:none">
+      <label>अभिभावक की सहमति</label>
+      <input type="checkbox" id="consent">
+      अभिभावक की सहमति प्राप्त है।
+    </div>
+
+    <button type="submit">आवेदन करें</button>
+
+  </form>
+  <p id="message"></p>
 </div>
+
+<script>
+document.getElementById('ageGroup')
+.addEventListener('change', function(){
+  document.getElementById('guardianBox').style.display =
+    this.value === 'under18' ? 'block' : 'none';
+});
+
+document.getElementById('registrationForm')
+.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const age = document.getElementById('ageGroup').value;
+  const consent = document.getElementById('consent').checked;
+
+  if(age === 'under18' && !consent){
+    alert('अभिभावक की सहमति आवश्यक है।');
+    return;
+  }
+
+  document.getElementById('message').innerText =
+    'Demo सफल! Database अभी कनेक्ट नहीं है।';
+});
+</script>
 </section>
 
 <footer>
