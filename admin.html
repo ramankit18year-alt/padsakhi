@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e83e8c">
+<title>PadSakhi | Admin Panel</title>
+
+<style>
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#fff5fa;
+  color:#352b32;
+}
+
+header {
+  background:white;
+  padding:17px 22px;
+  box-shadow:0 2px 12px #0001;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  color:#df3988;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.tag {
+  color:#777;
+  font-size:13px;
+}
+
+main {
+  max-width:1050px;
+  padding:25px 18px;
+  margin:auto;
+}
+
+h1 {
+  color:#a51d60;
+  margin-bottom:8px;
+}
+
+.subtitle {
+  color:#777;
+  margin-bottom:25px;
+}
+
+.login {
+  max-width:420px;
+  margin:50px auto;
+  background:white;
+  border-radius:15px;
+  padding:28px;
+  box-shadow:0 4px 20px #0000000d;
+}
+
+.login h2 {
+  color:#a51d60;
+  margin-bottom:8px;
+}
+
+.login p {
+  color:#777;
+  margin-bottom:20px;
+}
+
+input {
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  margin:8px 0 15px;
+  font-size:15px;
+}
+
+button {
+  background:#e83e8c;
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover {
+  background:#a51d60;
+}
+
+.notice {
+  background:#fff1d6;
+  border-left:4px solid #d99a2d;
+  padding:14px;
+  border-radius:7px;
+  margin:20px 0;
+  color:#684b18;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.stat {
+  background:white;
+  padding:23px;
+  border-radius:13px;
+  box-shadow:0 3px 12px #00000008;
+}
+
+.stat h3 {
+  color:#777;
+  font-size:14px;
+}
+
+.stat strong {
+  display:block;
+  font-size:30px;
+  color:#df3988;
+  margin-top:8px;
+}
+
+.panel {
+  background:white;
+  border-radius:13px;
+  padding:20px;
+  margin-top:20px;
+  overflow:auto;
+}
+
+.panel h2 {
+  color:#a51d60;
+  margin-bottom:15px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:450px;
+}
+
+th,td {
+  padding:13px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+  font-size:14px;
+}
+
+th {
+  background:#fff0f6;
+  color:#a51d60;
+}
+
+.empty {
+  text-align:center;
+  color:#777;
+  padding:30px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:#888;
+  font-size:13px;
+}
+
+.hidden {
+  display:none;
+}
+
+@media(max-width:600px) {
+  .stats {
+    grid-template-columns:1fr;
+  }
+
+  .stat {
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌸 PadSakhi</div>
+  <div class="tag">Admin Panel</div>
+</header>
+
+<main>
+
+<div class="notice">
+  <b>Development Mode:</b>
+  यह Admin Panel अभी केवल UI Prototype है।
+  इसमें वास्तविक Login या Database Access चालू नहीं है।
+</div>
+
+<section class="login" id="loginBox">
+  <h2>Admin Panel</h2>
+  <p>PadSakhi Administration</p>
+
+  <label for="email">Admin Email</label>
+  <input id="email" type="email"
+    placeholder="Admin email">
+
+  <label for="password">Password</label>
+  <input id="password" type="password"
+    placeholder="Password">
+
+  <button type="button" disabled
+    style="opacity:.5;cursor:not-allowed;width:100%">
+    Login — Coming Soon
+  </button>
+
+  <p style="margin-top:15px;font-size:13px">
+    Authentication setup होने के बाद Login चालू होगा।
+  </p>
+</section>
+
+<section id="dashboard">
+  <h1>Dashboard</h1>
+  <p class="subtitle">PadSakhi Overview</p>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>Total Applications</h3>
+      <strong>—</strong>
+    </div>
+
+    <div class="stat">
+      <h3>Pending</h3>
+      <strong>—</strong>
+    </div>
+
+    <div class="stat">
+      <h3>Approved</h3>
+      <strong>—</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Applications</h2>
+    <div class="empty">
+      वास्तविक आवेदन दिखाने के लिए सुरक्षित
+      Authentication और Database Connection जरूरी है।
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 PadSakhi Admin Panel
+</footer>
+
+</body>
+</html>
