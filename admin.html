@@ -3,267 +3,122 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PadSakhi Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PadSakhi Admin Panel</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff5fa;font-family:Arial,sans-serif;color:#382b34}
-header{background:white;padding:18px 22px;display:flex;justify-content:space-between;box-shadow:0 2px 10px #0001}
-.logo{font-size:23px;color:#df3988;font-weight:bold}
-main{max-width:950px;margin:25px auto;padding:15px}
-.card{background:white;padding:23px;border-radius:14px;margin:18px 0;box-shadow:0 3px 15px #0000000b}
-h2{color:#a51d60}
-input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:8px}
-button{background:#e83e8c;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.5}
-.logout{background:#555}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:#fff0f6;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:28px;color:#df3988}
-.notice{padding:13px;background:#fff2d7;border-left:4px solid #d69b2c;border-radius:6px;line-height:1.5}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{padding:12px;border-bottom:1px solid #eee;text-align:left}
-th{background:#fff0f6;color:#a51d60}
-.table-wrap{overflow:auto}
-select{padding:8px;border:1px solid #ddd;border-radius:7px}
-#dashboard{display:none}
-#message{margin-top:12px;color:#a51d60}
-@media(max-width:600px){.stats{grid-template-columns:1fr}}
+body{margin:0;font-family:Arial,sans-serif;background:#fff5fa;color:#333}
+header{background:white;padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#d63384}
+main{max-width:650px;margin:35px auto;padding:20px}
+.card{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 25px #0000000b}
+h2{color:#a51e62}
+label{display:block;margin:18px 0 8px}
+input{width:100%;padding:15px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+button{background:#e73591;color:white;border:0;padding:14px 25px;border-radius:10px;font-size:16px;margin-top:20px;cursor:pointer}
+.secondary{background:#555}
+#message{margin-top:18px;color:#a51e62}
+.notice{background:#fff2d5;padding:18px;border-left:5px solid #d4a02e;border-radius:10px;margin-bottom:25px;line-height:1.6}
+.hidden{display:none}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">🌸 PadSakhi</div>
- <span>Admin Panel</span>
+<div class="logo">🌸 PadSakhi</div>
+<div>Admin Panel</div>
 </header>
 
 <main>
- <div class="notice">
-   Testing Mode: केवल काल्पनिक आवेदन इस्तेमाल करें।
-   वास्तविक लाभार्थियों का डेटा या भुगतान अभी शुरू न करें।
- </div>
+<div class="notice">
+<strong>Testing Mode:</strong> केवल काल्पनिक जानकारी के साथ परीक्षण करें।
+वास्तविक लाभार्थियों का डेटा या भुगतान अभी शुरू न करें।
+</div>
 
- <section class="card" id="loginBox">
-  <h2>Admin Login</h2>
-  <label>Email</label>
-  <input id="email" type="email" autocomplete="username" placeholder="Admin email">
-  <label>Password</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Password">
-  <button id="loginBtn">Login</button>
-  <p id="message"></p>
- </section>
+<section class="card" id="loginBox">
+<h2>Admin Login</h2>
+<label>Email</label>
+<input id="email" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn" onclick="login()">Login</button>
+<div id="message"></div>
+</section>
 
- <section id="dashboard">
-  <div class="card">
-   <h2>Dashboard</h2>
-   <p>PadSakhi Application Overview</p>
-   <button class="logout" id="logoutBtn">Logout</button>
-  </div>
-
-  <div class="stats">
-   <div class="stat">Total Applications<strong id="total">0</strong></div>
-   <div class="stat">Pending<strong id="pending">0</strong></div>
-   <div class="stat">Approved<strong id="approved">0</strong></div>
-  </div>
-
-  <div class="card">
-   <h2>Applications</h2>
-   <p id="tableMessage">Loading...</p>
-   <div class="table-wrap">
-    <table>
-     <thead>
-      <tr>
-       <th>Name</th>
-       <th>Age Group</th>
-       <th>Status</th>
-       <th>Update</th>
-      </tr>
-     </thead>
-     <tbody id="applications"></tbody>
-    </table>
-   </div>
-  </div>
- </section>
+<section class="card hidden" id="dashboard">
+<h2>Welcome Admin 🌸</h2>
+<p>Login और Admin verification सफल हुआ।</p>
+<hr>
+<h3>PadSakhi Demo Dashboard</h3>
+<p>यह अभी Demo Mode है।</p>
+<p>वास्तविक आवेदन और लाभार्थियों का निजी डेटा यहाँ लोड नहीं किया जाता।</p>
+<button class="secondary" onclick="logout()">Logout</button>
+</section>
 </main>
 
 <script>
 const SUPABASE_URL = "https://hydksvqawvudqxatbisf.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_KEY = "sb_publishable_HWOXWY9ZpP76Yi9bFdLQZg_dCZ9wDhb";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-
-function showLogin() {
-  loginBox.style.display = "block";
-  dashboard.style.display = "none";
-}
-
-function showDashboard() {
-  loginBox.style.display = "none";
-  dashboard.style.display = "block";
-}
-
-async function checkSession() {
-  const {data:{session}} = await db.auth.getSession();
-
-  if(session) {
-    await loadApplications();
-  } else {
-    showLogin();
-  }
-}
-
-document.getElementById("loginBtn").onclick = async function() {
+async function login(){
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+  const btn = document.getElementById("loginBtn");
 
-  if(!email || !password) {
-    message.textContent = "Email और Password भरें।";
+  if(!email || !password){
+    message.textContent = "Email और Password दोनों भरें।";
     return;
   }
 
-  this.disabled = true;
-  message.textContent = "Logging in...";
+  btn.disabled = true;
+  message.textContent = "Please wait...";
 
-  const {error} = await db.auth.signInWithPassword({
+  const {data,error} = await db.auth.signInWithPassword({
     email,
     password
   });
 
-  this.disabled = false;
-
-  if(error) {
+  if(error){
     message.textContent = "Login नहीं हुआ: " + error.message;
+    btn.disabled = false;
     return;
   }
 
-  await loadApplications();
-};
+  const user = data.user;
 
-async function loadApplications() {
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user) {
-    showLogin();
-    return;
-  }
-
-  // Confirm the signed-in account is an approved admin
   const {data:admin,error:adminError} = await db
     .from("admin_users")
     .select("user_id")
     .eq("user_id",user.id)
     .maybeSingle();
 
-  if(adminError || !admin) {
+  if(adminError || !admin){
     await db.auth.signOut();
-    showLogin();
-    message.textContent = "इस Account को Admin अनुमति नहीं मिली है।";
+    message.textContent = "यह account Admin के रूप में approved नहीं है।";
+    btn.disabled = false;
     return;
   }
 
-  showDashboard();
-  document.getElementById("tableMessage").textContent = "Loading applications...";
-
-  const {data,error} = await db
-    .from("registrations")
-    .select("id,name,age_group,status,created_at")
-    .order("created_at",{ascending:false});
-
-  if(error) {
-    document.getElementById("tableMessage").textContent =
-      "Data लोड नहीं हुआ: " + error.message;
-    return;
-  }
-
-  const rows = data || [];
-  document.getElementById("total").textContent = rows.length;
-  document.getElementById("pending").textContent =
-    rows.filter(x=>x.status==="pending").length;
-  document.getElementById("approved").textContent =
-    rows.filter(x=>x.status==="approved").length;
-
-  const tbody = document.getElementById("applications");
-  tbody.replaceChildren();
-
-  if(rows.length===0) {
-    document.getElementById("tableMessage").textContent =
-      "अभी कोई आवेदन नहीं है।";
-    return;
-  }
-
-  document.getElementById("tableMessage").textContent =
-    "Applications loaded.";
-
-  rows.forEach(item=>{
-    const tr = document.createElement("tr");
-
-    const name = document.createElement("td");
-    name.textContent = item.name || "";
-
-    const age = document.createElement("td");
-    age.textContent = item.age_group || "";
-
-    const status = document.createElement("td");
-    status.textContent = item.status || "pending";
-
-    const action = document.createElement("td");
-    const select = document.createElement("select");
-
-    ["pending","approved","rejected"].forEach(value=>{
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      select.appendChild(option);
-    });
-
-    select.value = item.status || "pending";
-
-    const save = document.createElement("button");
-    save.textContent = "Save";
-    save.style.marginLeft = "6px";
-
-    save.onclick = async ()=>{
-      save.disabled = true;
-
-      const {error:updateError} = await db
-        .from("registrations")
-        .update({status:select.value})
-        .eq("id",item.id);
-
-      save.disabled = false;
-
-      if(updateError) {
-        alert("Update नहीं हुआ: " + updateError.message);
-      } else {
-        alert("Status updated.");
-        await loadApplications();
-      }
-    };
-
-    action.append(select,save);
-    tr.append(name,age,status,action);
-    tbody.appendChild(tr);
-  });
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
 }
 
-document.getElementById("logoutBtn").onclick = async ()=>{
+async function logout(){
   await db.auth.signOut();
-  showLogin();
-};
-
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT") showLogin();
-});
-
-checkSession();
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("password").value = "";
+  document.getElementById("message").textContent = "";
+  document.getElementById("loginBtn").disabled = false;
+}
 </script>
+
 </body>
 </html>
